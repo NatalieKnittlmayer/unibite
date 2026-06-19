@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>UniBite · Frankfurt's Favourite Vegan Ice Cream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fefcf5;
+      color: #1e2b2c;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+    
+    /* Colors */
+    .bg-yellow { background: #ffca56; }
+    .bg-pink { background: #f0c9db; }
+    .bg-green { background: #719d51; }
+    .text-yellow { color: #ffca56; }
+    .text-pink { color: #f0c9db; }
+    .text-green { color: #719d51; }
+    .text-red { color: #eb615a; }
+    .bg-red { background: #eb615a; }
+
+    /* Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255, 202, 86, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 202, 86, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 202, 86, 0); }
+    }
+    .animate-on-visible { animation: fadeSlideUp 0.7s ease forwards; opacity: 0; }
+    .animate-on-visible.delay-1 { animation-delay: 0.1s; }
+    .animate-on-visible.delay-2 { animation-delay: 0.2s; }
+    .animate-on-visible.delay-3 { animation-delay: 0.3s; }
+    .animate-on-visible.delay-4 { animation-delay: 0.4s; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      border-bottom: 2px solid #f0c9db;
+      padding: 0.6rem 0;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+    }
+    .logo-area img {
+      height: 55px;
+      width: auto;
+      background: white;
+      border-radius: 14px;
+      padding: 6px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .logo-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.6rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      background: #eaf5e2;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      transition: 0.3s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      cursor: pointer;
+    }
+    .nav-links a:hover {
+      color: #719d51;
+      border-bottom-color: #ffca56;
+      transform: translateY(-2px);
+    }
+    .nav-cta {
+      background: #ffca56;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta:hover {
+      background: #f0b83a;
+      transform: scale(1.05);
+      animation: pulseGlow 0.8s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+    }
+    .btn-yellow {
+      background: #ffca56;
+      color: #1e2b2c;
+      box-shadow: 0 8px 18px rgba(255,202,86,0.25);
+    }
+    .btn-yellow:hover {
+      background: #f0b83a;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(255,202,86,0.35);
+    }
+    .btn-green {
+      background: #719d51;
+      color: white;
+      box-shadow: 0 8px 18px rgba(113,157,81,0.3);
+    }
+    .btn-green:hover {
+      background: #5f8443;
+      transform: translateY(-4px) scale(1.02);
+    }
+    .btn-pink {
+      background: #f0c9db;
+      color: #1e2b2c;
+      box-shadow: 0 8px 18px rgba(240,201,219,0.3);
+    }
+    .btn-pink:hover {
+      background: #e0b5ca;
+      transform: translateY(-4px) scale(1.02);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #ffca56;
+    }
+    .btn-outline:hover {
+      background: #ffca56;
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    h1 { font-size: 2.8rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #1e2b2c; }
+    h2 { font-size: 2.2rem; margin-bottom: 1.8rem; font-weight: 800; letter-spacing: -0.02em; }
+    .text-red-heading { color: #eb615a; }
+
+    /* Hero with big logo */
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    .hero-brand img {
+      height: 80px;
+      width: auto;
+      background: white;
+      border-radius: 16px;
+      padding: 6px 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .hero-brand span {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #1e2b2c;
+      letter-spacing: -0.03em;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #fcf3e0 0%, #fefcf5 80%);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      border: 1px solid #f0c9db;
+    }
+    .hero-text { flex: 1 1 350px; }
+    .hero-text p { font-size: 1.15rem; margin: 1.2rem 0 1.8rem; max-width: 480px; }
+    .hero-img { flex: 1 1 350px; text-align: center; }
+    .hero-img img { border-radius: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.08); width: 100%; max-width: 400px; margin: 0 auto; }
+    .trustpilot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      margin-bottom: 0.8rem;
+    }
+    .trustpilot i { color: #00b67a; }
+    .trustpilot .stars { color: #ffca56; letter-spacing: 1px; }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.8rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.8rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1.5rem; }
+    .card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.02);
+      transition: 0.4s ease;
+      border: 1px solid rgba(240,201,219,0.3);
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(113,157,81,0.1);
+      border-color: #ffca56;
+    }
+    .card img { border-radius: 1.5rem; margin: 0 auto 0.8rem; width: 100%; max-width: 180px; height: 160px; object-fit: cover; }
+    .card .price { font-weight: 700; color: #719d51; font-size: 1.1rem; margin-top: 0.3rem; }
+
+    /* Boxed sections */
+    .boxed-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+      border: 1px solid rgba(240,201,219,0.2);
+      transition: 0.3s ease;
+    }
+    .boxed-section:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+
+    /* Carousel */
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 0.5rem 40px;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.6s ease;
+      padding: 0.5rem 0;
+    }
+    .carousel-item {
+      flex: 0 0 180px;
+      background: white;
+      border-radius: 2rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      border: 2px solid #f0c9db;
+      transition: 0.3s ease;
+    }
+    .carousel-item:hover {
+      transform: scale(1.05);
+      border-color: #ffca56;
+      box-shadow: 0 12px 24px rgba(255,202,86,0.15);
+    }
+    .carousel-item img { width: 100px; height: 100px; object-fit: cover; border-radius: 60px; margin: 0 auto 0.5rem; }
+    .carousel-item .flavour-name { font-weight: 700; font-size: 1rem; }
+    .carousel-item .flavour-desc { font-size: 0.75rem; color: #666; margin-top: 0.2rem; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn:hover { background: #ffca56; transform: translateY(-50%) scale(1.1); }
+    .carousel-btn.prev { left: 0; }
+    .carousel-btn.next { right: 0; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .carousel-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .carousel-dots span.active { background: #ffca56; transform: scale(1.2); }
+
+    /* Combo cards */
+    .combo-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1.2rem;
+      border-left: 8px solid #719d51;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: 0.4s ease;
+    }
+    .combo-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.05); }
+    .combo-card .price-tag { font-weight: 700; color: #719d51; font-size: 1.2rem; }
+
+    /* About grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .about-grid img { border-radius: 2rem; width: 100%; height: 350px; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+
+    /* Winter menu */
+    .winter-section {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2c5f7c 100%);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .winter-section::before {
+      content: '❄️ ❄️ ❄️';
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.15;
+      top: -20px;
+      right: -20px;
+      transform: rotate(15deg);
+      white-space: nowrap;
+    }
+    .winter-section h2 { color: white; }
+    .winter-section .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(4px); border-color: rgba(255,255,255,0.2); color: white; }
+    .winter-section .card:hover { background: rgba(255,255,255,0.2); }
+    .winter-section .card img { border-radius: 1.5rem; margin: 0 auto 0.8rem; width: 100%; max-width: 180px; height: 140px; object-fit: cover; }
+
+    /* Quiz result */
+    .result-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .result-flex .result-img { flex: 1 1 280px; text-align: center; }
+    .result-flex .result-img img { border-radius: 2rem; max-width: 320px; width: 100%; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .result-flex .result-text { flex: 2 1 320px; }
+
+    .quiz-box {
+      background: #f0c9db;
+      border-radius: 2.5rem;
+      padding: 2.2rem;
+      border: 2px solid #ffca56;
+      transition: 0.4s ease;
+      margin-top: 1.5rem;
+    }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .quiz-options button {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 60px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      transition: 0.3s ease;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .quiz-options button:hover { transform: scale(1.05); border-color: #ffca56; background: #fff8e7; }
+    .quiz-options button.active { background: #ffca56; border-color: #ffca56; transform: scale(1.05); }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #ffca56 0%, #f0c9db 100%);
+      color: #1e2b2c;
+      padding: 2.5rem 0;
+      border-radius: 2rem 2rem 0 0;
+      margin-top: 2rem;
+    }
+    footer a { color: #1e2b2c; font-weight: 600; transition: 0.3s ease; cursor: pointer; }
+    footer a:hover { color: #719d51; transform: translateY(-2px); display: inline-block; }
+    footer .social i { font-size: 1.6rem; margin: 0 0.5rem; color: #1e2b2c; transition: 0.3s ease; cursor: pointer; }
+    footer .social i:hover { transform: scale(1.2) rotate(-10deg); color: #719d51; }
+
+    .page { display: none; animation: fadeSlideUp 0.5s ease; }
+    .page.active { display: block; }
+    .mt-2 { margin-top: 1.5rem; }
+    .mt-3 { margin-top: 2.5rem; }
+    .mb-1 { margin-bottom: 0.6rem; }
+    .flex-row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+    .gap-2 { gap: 2rem; }
+
+    /* Badge styles */
+    .badge-yellow {
+      background: #ffca56;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      display: inline-block;
+    }
+    .badge-pink {
+      background: #f0c9db;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      display: inline-block;
+    }
+    .product-tag {
+      display: inline-block;
+      background: #f0c9db;
+      border-radius: 40px;
+      padding: 0.15rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.6rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 0.6rem 1rem; font-size: 0.8rem; }
+      .hero { padding: 1.5rem; }
+      .carousel-item { flex: 0 0 140px; }
+      .carousel-wrapper { padding: 0.5rem 30px; }
+      .result-flex { flex-direction: column; text-align: center; }
+      .result-flex .result-img img { max-width: 250px; }
+      .hero-brand span { font-size: 2.4rem; }
+      .hero-brand img { height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <div class="logo-area" onclick="switchPage('home')">
+        <img src="https://i.postimg.cc/5YbVY8Wq/Unibite.png" alt="UniBite Logo">
+        <span class="logo-badge"><i class="fas fa-leaf"></i> 100% Vegan · 🌴 Palm Oil Free</span>
+      </div>
+      <div class="nav-links">
+        <a onclick="switchPage('home')">Home</a>
+        <a onclick="switchPage('products')">Products</a>
+        <a onclick="switchPage('flavour-finder')">Flavour Finder</a>
+        <a onclick="scrollToSection('about')">About</a>
+        <a onclick="scrollToSection('contact')">Contact</a>
+        <a onclick="switchPage('flavour-finder')" class="nav-cta">Find Yours</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <!-- Hero -->
+      <section class="hero animate-on-visible">
+        <div class="hero-text">
+          <div class="trustpilot">
+            <i class="fas fa-check-circle"></i> Trustpilot <span class="stars">★★★★★</span> 4.8/5
+          </div>
+          <div class="hero-brand">
+            <img src="https://i.postimg.cc/5YbVY8Wq/Unibite.png" alt="UniBite Logo">
+            <span>niBite</span>
+          </div>
+          <h1 style="margin-top:0.2rem;">Frankfurt's Favourite Vegan Ice Cream</h1>
+          <p>Handcrafted vegan ice cream made with sustainable ingredients and unforgettable taste. Every scoop is a little moment of joy, crafted with love and the finest plant-based ingredients.</p>
+          <a onclick="switchPage('products')" class="btn btn-green">See All Flavours →</a>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&h=400&fit=crop&crop=center" alt="Ice cream cones">
+        </div>
+      </section>
+
+      <!-- Find your flavour -->
+      <section style="background: #f0c9db; border-radius: 2rem; padding: 2.5rem 1.5rem; margin-top: 1.5rem;" class="animate-on-visible delay-1">
+        <h2>Find Your Perfect Flavour</h2>
+        <p style="font-size:1.1rem; margin-bottom:1.5rem;">Take our quick quiz and let us match you with the scoop that suits your mood and taste.</p>
+        <a onclick="switchPage('flavour-finder')" class="btn btn-pink">Find Out →</a>
+      </section>
+
+      <!-- Products Carousel -->
+      <section class="animate-on-visible delay-2">
+        <h2>Products Carousel</h2>
+        <div class="carousel-wrapper">
+          <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-item"><img src="https://i.postimg.cc/jD5fJkr3/banana-ice-cream-unibite.png" alt="Banana"><div class="flavour-name">Banana</div><div class="flavour-desc">Sweet & creamy</div><div class="price">€3.50</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/CRQqCHh0/cheese-cake-ice-cream-unibite.png" alt="Cheesecake"><div class="flavour-name">Cheesecake</div><div class="flavour-desc">Creamy dream</div><div class="price">€3.80</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/BjVK5cqy/lemon-ice-cream-unibite.png" alt="Lemon"><div class="flavour-name">Lemon</div><div class="flavour-desc">Zesty & bright</div><div class="price">€3.50</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/mP5H3NLx/mango-ice-cream-unibite.png" alt="Mango"><div class="flavour-name">Mango</div><div class="flavour-desc">Tropical bliss</div><div class="price">€3.50</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/ZWMdPFbb/matcha-ice-cream-unibite.png" alt="Matcha"><div class="flavour-name">Matcha</div><div class="flavour-desc">Earthy & smooth</div><div class="price">€3.80</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/yDbZhX1W/pistachio-ice-cream-unibite.png" alt="Pistachio"><div class="flavour-name">Pistachio</div><div class="flavour-desc">Nutty delight</div><div class="price">€3.90</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/rdRtf0sF/rassberry-ice-cream-unibite.png" alt="Raspberry"><div class="flavour-name">Raspberry</div><div class="flavour-desc">Tangy & fresh</div><div class="price">€3.50</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/DW4bxJ0m/smurf-ice-cream-uni-bite.png" alt="Smurf"><div class="flavour-name">Smurf</div><div class="flavour-desc">Playful magic</div><div class="price">€3.80</div></div>
+            <div class="carousel-item"><img src="https://i.postimg.cc/VS0bKrvd/vanila-ice-cream-unibite.png" alt="Vanilla"><div class="flavour-name">Vanilla</div><div class="flavour-desc">Classic cream</div><div class="price">€3.20</div></div>
+          </div>
+          <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <a onclick="switchPage('products')" class="btn btn-outline mt-2">See All Products</a>
+      </section>
+
+      <!-- Sales & Combos -->
+      <section class="animate-on-visible delay-3">
+        <h2><span class="text-red-heading">Sales</span> & <span class="text-green">Combos</span></h2>
+        <div class="grid-2">
+          <div class="combo-card"><strong>🍦 Brain Freeze Deal</strong><br>3 Scoops for 2 (students + medical staff)<br><span class="price-tag">€5.90</span></div>
+          <div class="combo-card"><strong>📚 Student Combo</strong><br>2 Scoops + Lemonade<br><span class="price-tag">€5.90</span></div>
+          <div class="combo-card"><strong>☕ Study Break Combo</strong><br>3 Scoops + Coffee<br><span class="price-tag">€7.90</span></div>
+          <div class="combo-card"><strong>👫 Friends Combo</strong><br>4 Scoops + 2 Lemonades<br><span class="price-tag">€12.90</span></div>
+          <div class="combo-card"><strong>👨‍👩‍👧‍👦 Family Pack</strong><br>15% off 4 scoops<br><span class="price-tag">€11.90</span></div>
+          <div class="combo-card"><strong>💕 Sweet Couple Deal</strong><br>2 ice creams + free topping<br><span class="price-tag">€7.90</span></div>
+        </div>
+        <div class="combo-card popular mt-2" style="border-left-color:#ffca56; background:#f6fbf2;">
+          <span class="badge-yellow"><i class="fas fa-fire"></i> Most Popular</span>
+          <h3>⭐ UniBite Refresh Combo</h3>
+          <p><strong>2 Scoops Ice Cream + 1 Homemade Lemonade</strong></p>
+          <p><span style="font-size:1.8rem;font-weight:800;">€6.90</span> <span style="text-decoration:line-through;opacity:0.5;">€7.90</span> <span class="badge-yellow">save €1.00</span></p>
+          <p><i>"The perfect summer combo for students and visitors — refreshing and delicious."</i></p>
+        </div>
+        <div class="grid-2 mt-2">
+          <div class="combo-card" style="border-left-color:#719d51;"><strong>🎓 Student Refresh Combo</strong><br>2 scoops + lemonade → <span class="price-tag">€5.90</span> (student ID)</div>
+          <div class="combo-card" style="border-left-color:#719d51;"><strong>⚕️ Medical Worker Refresh</strong><br>2 scoops + lemonade → <span class="price-tag">€5.90</span> (medical ID)</div>
+        </div>
+      </section>
+
+      <!-- About Boxed -->
+      <section id="about" class="animate-on-visible">
+        <h2>About Us</h2>
+        <div class="boxed-section">
+          <div class="about-grid">
+            <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&h=400&fit=crop&crop=center" alt="Ice cream cone with sprinkles">
+            <div>
+              <p style="font-size:1.05rem;">We create vegan ice cream with no palm oil, using sustainable ingredients. UniBite is a student-friendly café near Goethe University Frankfurt.</p>
+              <p style="margin-top:1rem;">Our mission is to make plant-based indulgence accessible, delicious, and fun for everyone — from students to families and medical staff.</p>
+              <p style="margin-top:0.8rem;">Every batch is handcrafted with care, using organic oats, soy, and fruits sourced from local farms. Come for the ice cream, stay for the vibe.</p>
+              <div style="margin-top:1.2rem;">
+                <img src="https://i.postimg.cc/5YbVY8Wq/Unibite.png" alt="UniBite Logo" style="height:50px; width:auto; background:white; border-radius:12px; padding:4px 12px; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Boxed -->
+      <section id="contact">
+        <h2>Location & Contact</h2>
+        <div class="boxed-section">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+            <div>
+              <p><i class="fas fa-map-pin text-pink" style="font-size:1.2rem; width:2rem;"></i> <strong>Address</strong><br>Near Goethe University Frankfurt<br>Bockenheimer Landstr. 12</p>
+              <p style="margin-top:1rem;"><i class="fas fa-envelope text-yellow" style="font-size:1.2rem; width:2rem;"></i> <strong>Email</strong><br><a href="mailto:hello@unibite.de">hello@unibite.de</a></p>
+              <p style="margin-top:1rem;"><i class="fas fa-phone text-green" style="font-size:1.2rem; width:2rem;"></i> <strong>Phone</strong><br>+49 69 12345678</p>
+              <a href="#" class="btn btn-outline" style="margin-top:1rem;">Google Maps →</a>
+            </div>
+            <div style="background:#fcf3e0; border-radius:1.5rem; padding:1.5rem; text-align:center;">
+              <i class="fas fa-map-marked-alt" style="font-size:3rem; color:#eb615a;"></i>
+              <p style="margin-top:0.5rem; font-weight:600;">Find us near the university!</p>
+              <p style="font-size:0.9rem;">Open daily 10:00 - 22:00</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="page-products" class="page">
+      <section>
+        <h2>Current Ice Cream Flavours</h2>
+        <div class="grid-3">
+          <div class="card"><img src="https://i.postimg.cc/jD5fJkr3/banana-ice-cream-unibite.png" alt="Banana"> Banana <span class="product-tag">Sorbet</span> <span class="badge-yellow">vegan</span><div class="price">€3.50</div></div>
+          <div class="card"><img src="https://i.postimg.cc/CRQqCHh0/cheese-cake-ice-cream-unibite.png" alt="Cheesecake"> Cheesecake <span class="product-tag">Soy Yoghurt</span> <span class="badge-yellow">vegan</span><div class="price">€3.80</div></div>
+          <div class="card"><img src="https://i.postimg.cc/BjVK5cqy/lemon-ice-cream-unibite.png" alt="Lemon"> Lemon <span class="product-tag">Sorbet</span> <span class="badge-yellow">vegan</span><div class="price">€3.50</div></div>
+          <div class="card"><img src="https://i.postimg.cc/mP5H3NLx/mango-ice-cream-unibite.png" alt="Mango"> Mango <span class="product-tag">Sorbet</span> <span class="badge-yellow">vegan</span><div class="price">€3.50</div></div>
+          <div class="card"><img src="https://i.postimg.cc/ZWMdPFbb/matcha-ice-cream-unibite.png" alt="Matcha"> Matcha <span class="product-tag">Oat</span> <span class="badge-yellow">vegan</span><div class="price">€3.80</div></div>
+          <div class="card"><img src="https://i.postimg.cc/yDbZhX1W/pistachio-ice-cream-unibite.png" alt="Pistachio"> Pistachio <span class="product-tag">Oat</span> <span class="badge-yellow">vegan</span><div class="price">€3.90</div></div>
+          <div class="card"><img src="https://i.postimg.cc/rdRtf0sF/rassberry-ice-cream-unibite.png" alt="Raspberry"> Raspberry <span class="product-tag">Sorbet</span> <span class="badge-yellow">vegan</span><div class="price">€3.50</div></div>
+          <div class="card"><img src="https://i.postimg.cc/DW4bxJ0m/smurf-ice-cream-uni-bite.png" alt="Smurf"> Smurf <span class="product-tag">Soy Yoghurt</span> <span class="badge-yellow">vegan</span><div class="price">€3.80</div></div>
+          <div class="card"><img src="https://i.postimg.cc/VS0bKrvd/vanila-ice-cream-unibite.png" alt="Vanilla"> Vanilla <span class="product-tag">Oat</span> <span class="badge-yellow">vegan</span><div class="price">€3.20</div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Beverages</h2>
+        <div class="grid-3">
+          <div class="card"><img src="https://i.postimg.cc/DSMXQdv2/coffee-unibite.png" alt="Coffee"><strong>☕ Coffee</strong><br>Oat · Soy · Almond<br><span class="price">€3.20</span></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=200&h=160&fit=crop&crop=center" alt="Lemonade"><strong>🍋 Lemonades</strong><br>Lemon Mint · Raspberry Lemon · Mango Lemon<br><span class="price">€3.50</span></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1707219811253-b4197a022ffa?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hot Chocolate"><strong>🍫 Hot Chocolate</strong><br>Oat · Soy · Almond<br><span class="price">€3.80</span></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?w=200&h=160&fit=crop&crop=center" alt="Milkshake"><strong>🥤 Ice Milkshakes</strong><br>Vanilla · Chocolate · Strawberry · Banana<br><span class="price">€4.50</span></div>
+        </div>
+      </section>
+
+      <section class="winter-section">
+        <h2>❄️ Winter Menu</h2>
+        <div class="grid-3">
+          <div class="card"><img src="https://i.postimg.cc/DSMXQdv2/coffee-unibite.png" alt="Coffee"><strong>☕ Coffee</strong><br>Cappuccino · Latte · Espresso · Flat White<br><span class="price">€2.80</span></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1656057205408-4a0a62cf2dfb?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Crepes"><strong>🥞 Crêpes</strong><br>Chocolate · Strawberry · Banana<br><span class="price">€5.50</span></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=200&h=140&fit=crop&crop=center" alt="Sandwiches"><strong>🥪 Vegan Sandwiches</strong><br>Fresh & tasty<br><span class="price">€4.90</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Coming Soon</h2>
+        <div class="grid-4">
+          <div class="card"><img src="https://i.postimg.cc/yDbZhX1W/pistachio-ice-cream-unibite.png" alt="Pistachio">Pistachio Dream</div>
+          <div class="card"><img src="https://i.postimg.cc/yDkwrsHX/salted-caramel-ice-cream-unibite.png" alt="Caramel">Salted Caramel Swirl</div>
+          <div class="card"><img src="https://i.postimg.cc/YhX53jJG/blueberry-ice-cream-unibite.png" alt="Blueberry">Blueberry Cheesecake</div>
+          <div class="card"><img src="https://i.postimg.cc/bZsKFphx/coconut-lime-ice-cream-unibite.png" alt="Coconut">Coconut Lime</div>
+          <div class="card"><img src="https://i.postimg.cc/dhLzSwY9/cookie-cruch-ice-cream-unibite.png" alt="Cookie">Cookie Crunch</div>
+        </div>
+        <p style="margin-top:1rem;">Stay tuned — these new flavours are dropping next month!</p>
+        <a onclick="switchPage('home')" class="btn btn-yellow mt-2">View Combos →</a>
+      </section>
+    </div>
+
+    <!-- FLAVOUR FINDER QUIZ -->
+    <div id="page-flavour-finder" class="page">
+      <div style="padding-top:1.5rem;"></div>
+      <section class="quiz-box">
+        <h2>Flavour Finder Quiz</h2>
+        <p style="margin-bottom:1.5rem; line-height:1.8;">Answer 6 questions and we'll recommend your perfect scoop! Discover the flavour that matches your personality and cravings.</p>
+        <div id="quiz-container">
+          <div id="quiz-question" class="quiz-question"></div>
+          <div id="quiz-options" class="quiz-options"></div>
+          <button id="quiz-next" class="btn btn-yellow" style="margin-top:1rem;">Next →</button>
+          <div id="quiz-result" style="margin-top:2rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="flex-row" style="justify-content:space-between;">
+        <div><img src="https://i.postimg.cc/5YbVY8Wq/Unibite.png" alt="UniBite" style="height:40px; width:auto; background:white; border-radius:10px; padding:4px 10px;"></div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+          <a onclick="switchPage('products')">Products</a>
+          <a onclick="switchPage('flavour-finder')">Quiz</a>
+          <a onclick="scrollToSection('about')">About</a>
+          <a onclick="scrollToSection('contact')">Contact</a>
+        </div>
+        <div class="social">
+          <i class="fab fa-instagram"></i><i class="fab fa-tiktok"></i><i class="fab fa-facebook"></i>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;font-size:0.8rem;">© 2026 UniBite · Frankfurt's Favourite Vegan Ice Cream</div>
+    </div>
+  </footer>
+
+  <script>
+    // Page switching
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-home').classList.add('active');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    // Carousel
+    let currentSlide = 0;
+    const track = document.getElementById('carouselTrack');
+    const items = track.querySelectorAll('.carousel-item');
+    const dotsContainer = document.getElementById('carouselDots');
+    let autoSlideInterval;
+
+    // Create dots
+    items.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.classList.toggle('active', i === 0);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      const total = items.length;
+      currentSlide = (index + total) % total;
+      const itemWidth = items[0].offsetWidth + 24;
+      track.style.transform = `translateX(-${currentSlide * itemWidth}px)`;
+      document.querySelectorAll('.carousel-dots span').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function moveCarousel(direction) {
+      goToSlide(currentSlide + direction);
+      resetAutoSlide();
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlideInterval = setInterval(() => moveCarousel(1), 4000);
+    }
+
+    setTimeout(() => {
+      goToSlide(0);
+      resetAutoSlide();
+    }, 300);
+
+    // Quiz
+    const questions = [
+      { q: "Adventure level?", options: ["Low", "Medium", "High"] },
+      { q: "Flavour preference?", options: ["Fruity", "Creamy", "Chocolatey"] },
+      { q: "Vegan preference?", options: ["Always vegan", "Sometimes", "Don't care"] },
+      { q: "Snack choice?", options: ["Fruit", "Cookie", "Cake"] },
+      { q: "Activity?", options: ["Beach", "City", "Nature"] },
+      { q: "Favourite colour?", options: ["Pink", "Green", "Yellow"] }
+    ];
+    const flavourMap = [
+      { name: "Banana", img: "https://i.postimg.cc/jD5fJkr3/banana-ice-cream-unibite.png", reason: "Sweet and comforting — Banana is the ultimate feel-good flavour for those who appreciate simple pleasures." },
+      { name: "Cheesecake", img: "https://i.postimg.cc/CRQqCHh0/cheese-cake-ice-cream-unibite.png", reason: "Creamy and dreamy, Cheesecake is the perfect blend of tangy and sweet — just like your personality!" },
+      { name: "Lemon", img: "https://i.postimg.cc/BjVK5cqy/lemon-ice-cream-unibite.png", reason: "Zesty and bright — Lemon brings a burst of energy that matches your lively and refreshing spirit." },
+      { name: "Mango", img: "https://i.postimg.cc/mP5H3NLx/mango-ice-cream-unibite.png", reason: "Mango's tropical sweetness pairs perfectly with your vibrant personality and love for sunny days." },
+      { name: "Matcha", img: "https://i.postimg.cc/ZWMdPFbb/matcha-ice-cream-unibite.png", reason: "Earthy and sophisticated — Matcha is for those who appreciate unique flavours and a touch of zen." },
+      { name: "Pistachio", img: "https://i.postimg.cc/yDbZhX1W/pistachio-ice-cream-unibite.png", reason: "Nutty and delightful — Pistachio is for those who enjoy a touch of elegance in every bite." },
+      { name: "Raspberry", img: "https://i.postimg.cc/rdRtf0sF/rassberry-ice-cream-unibite.png", reason: "Tangy and fresh — Raspberry is perfect for those who love a burst of berry goodness." },
+      { name: "Smurf", img: "https://i.postimg.cc/DW4bxJ0m/smurf-ice-cream-uni-bite.png", reason: "Playful and magical — Smurf is for the dreamers who love a touch of whimsy in every scoop!" },
+      { name: "Vanilla", img: "https://i.postimg.cc/VS0bKrvd/vanila-ice-cream-unibite.png", reason: "Classic and comforting — Vanilla is your go-to for its creamy, timeless appeal that never goes out of style." }
+    ];
+    let currentQ = 0;
+    let answers = [];
+    const qEl = document.getElementById('quiz-question');
+    const optEl = document.getElementById('quiz-options');
+    const nextBtn = document.getElementById('quiz-next');
+    const resultEl = document.getElementById('quiz-result');
+
+    function renderQuestion() {
+      if (currentQ >= questions.length) {
+        let sum = answers.reduce((a, b) => a + b, 0);
+        let idx = sum % flavourMap.length;
+        let flavour = flavourMap[idx];
+        resultEl.innerHTML = `
+          <div class="result-card" style="background:white; border-radius:2rem; padding:2rem; border:2px solid #f0c9db;">
+            <h3>Your perfect flavour is...</h3>
+            <div class="result-flex">
+              <div class="result-img">
+                <img src="${flavour.img}" alt="${flavour.name}">
+              </div>
+              <div class="result-text">
+                <div style="font-size:2rem; font-weight:800; color:#719d51;">${flavour.name}</div>
+                <div style="background:#fcf3e0; padding:1.2rem; border-radius:1.5rem; margin-top:0.8rem;">
+                  <p><strong>Why we recommend ${flavour.name}:</strong></p>
+                  <p>${flavour.reason}</p>
+                  <p style="margin-top:0.8rem;">Based on your answers, we've found the flavour that truly speaks to your taste and personality. Come visit us at UniBite and enjoy a scoop (or two!) of your perfect match.</p>
+                </div>
+                <button class="btn btn-yellow" style="margin-top:1.2rem;" onclick="location.reload()">Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        `;
+        qEl.innerHTML = '';
+        optEl.innerHTML = '';
+        nextBtn.style.display = 'none';
+        return;
+      }
+      const q = questions[currentQ];
+      qEl.innerHTML = `<h3 style="margin-bottom:1rem;">${currentQ+1}. ${q.q}</h3>`;
+      optEl.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-options button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          answers[currentQ] = idx;
+        });
+        optEl.appendChild(btn);
+      });
+      nextBtn.style.display = 'inline-block';
+      resultEl.innerHTML = '';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (answers[currentQ] === undefined || answers[currentQ] === null) {
+        alert('Please select an option before continuing.');
+        return;
+      }
+      currentQ++;
+      renderQuestion();
+    });
+
+    function initQuiz() {
+      const quizPage = document.getElementById('page-flavour-finder');
+      if (quizPage.classList.contains('active')) {
+        if (currentQ === 0 && answers.length === 0) renderQuestion();
+        else if (currentQ >= questions.length) {
+          let sum = answers.reduce((a, b) => a + b, 0);
+          let idx = sum % flavourMap.length;
+          let flavour = flavourMap[idx];
+          resultEl.innerHTML = `
+            <div class="result-card" style="background:white; border-radius:2rem; padding:2rem; border:2px solid #f0c9db;">
+              <h3> Your perfect flavour is...</h3>
+              <div class="result-flex">
+                <div class="result-img">
+                  <img src="${flavour.img}" alt="${flavour.name}">
+                </div>
+                <div class="result-text">
+                  <div style="font-size:2rem; font-weight:800; color:#719d51;">${flavour.name}</div>
+                  <div style="background:#fcf3e0; padding:1.2rem; border-radius:1.5rem; margin-top:0.8rem;">
+                    <p><strong> Why we recommend ${flavour.name}:</strong></p>
+                    <p>${flavour.reason}</p>
+                    <p style="margin-top:0.8rem;">Based on your answers, we've found the flavour that truly speaks to your taste and personality. Come visit us at UniBite and enjoy a scoop (or two!) of your perfect match.</p>
+                  </div>
+                  <button class="btn btn-yellow" style="margin-top:1.2rem;" onclick="location.reload()">Retake Quiz</button>
+                </div>
+              </div>
+            </div>
+          `;
+          qEl.innerHTML = '';
+          optEl.innerHTML = '';
+          nextBtn.style.display = 'none';
+        }
+      }
+    }
+
+    const pageObserver = new MutationObserver(() => initQuiz());
+    document.querySelectorAll('.page').forEach(p => {
+      pageObserver.observe(p, { attributes: true, attributeFilter: ['class'] });
+    });
+    setTimeout(initQuiz, 200);
+  </script>
+</body>
+</html>
